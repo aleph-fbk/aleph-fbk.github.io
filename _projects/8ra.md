@@ -34,6 +34,7 @@ publications:                   # List of IDs of related publications
     - SACMAT2025CRYPTOAC
     - OSVS2025CRYPTOAC
     - JISA2025CRYPTOAC
+    - ICDS2026‎
 
 #theses:                         # List of IDs of related theses
 #    - 
