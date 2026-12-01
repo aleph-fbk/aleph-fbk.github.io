@@ -117,9 +117,9 @@
   text: "Secure Multi-Party Computation"
   color: "#ce8fc9"
 
-# - id: SymbolicModelVerification
-#   text: "Symbolic Model Verification"
-#   color: "#7fad88"
+- id: SymbolicModelVerification
+  text: "Symbolic Model Verification"
+  color: "#7fad88"
 
 - id: ThreatModelling
   text: "Threat Modelling"
