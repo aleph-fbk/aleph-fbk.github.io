@@ -1,13 +1,6 @@
-- name: Collaborations
-  link: /collaborations/
-- name: Dissemination
-  link: /dissemination/
-- name: Events
-  link: /events/
-# - name: News
-#   link: /news/
-- name: Knowledge Base
-  link: /pqc-kb/
+# Top navigation. "Home" is added by the theme. Items with a dropdown open on hover
+# (desktop) and are listed expanded in the mobile menu; the parent link goes to the
+# first entry.
 - name: People
   link: /people/
   dropdown:
@@ -17,18 +10,34 @@
       link: /people/
     - name: Former Members
       link: /people/former
-- name: Projects
-  link: /projects/
-- name: Publications
+- name: Research
   link: /publications/
-- name: Teaching
+  dropdown:
+    - name: Publications
+      link: /publications/
+    - name: Tools
+      link: /tools/
+    - name: Wiki
+      link: /wiki/
+    - name: Companion Materials
+      link: /companion/
+- name: Institutional
+  link: /projects/
+  dropdown:
+    - name: Projects
+      link: /projects/
+    - name: Collaborations
+      link: /collaborations/
+- name: Outreach
   link: /teaching/
-# - name: Internships and Theses
-#   link: /offers/
-#   dropdown:
-#     - name: Open Calls
-#       link: /offers/
-#     - name: Past Calls
-#       link: /offers/past
-- name: Tools
-  link: /tools/
+  dropdown:
+    - name: Teaching
+      link: /teaching/
+    - name: Internships and Theses
+      link: /offers/
+    - name: Events
+      link: /events/
+    - name: Dissemination
+      link: /dissemination/
+# - name: News
+#   link: /news/

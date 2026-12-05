@@ -13,6 +13,7 @@ Table of Contents:
   - [Remove a person](#remove-a-person)
   - [Add a thesis](#add-a-thesis)
   - [Add a tool](#add-a-tool)
+  - [Add a resource](#add-a-resource)
   - [Add a publication](#add-a-publication)
   - [Add a tag](#add-a-tag)
   - [Add a destination](#add-a-destination)
@@ -117,11 +118,18 @@ You can remove a person (e.g., former member or student):
 ### Add a thesis
 You can add a thesis in the [`_data/theses.yml`](./_data/theses.yml) file using the template you find at the top of the file.
 
-### Add a tool
+### Add a tool, a wiki page or companion material
 
-1. Create a new file in [`_tools`](./_tools/).
-2. Add a new entry in [`_data/tools.yml`](./_data/tools.yml).
-3. Add the tool's `id` to any related [`_projects/`](./_projects/).
+Three pages show cards from one data file, [`_data/tools.yml`](./_data/tools.yml), drawn by the theme's tool cards; the `section` field of an entry chooses the page:
+
+- [Tools](https://aleph.fbk.eu/tools/) ([`_tools/index.md`](./_tools/index.md)), no `section`: software and applications;
+- [Wiki](https://aleph.fbk.eu/wiki/) ([`_tools/wiki.md`](./_tools/wiki.md)), `section: wiki`: knowledge bases, guides and explainers that stand on their own;
+- [Companion Materials](https://aleph.fbk.eu/companion/) ([`_tools/companion.md`](./_tools/companion.md)), `section: companion`: material that accompanies a specific paper (appendices, tables, datasets, atlases).
+
+Something that is both a wiki and companion material goes in the Wiki. A wiki or companion site is usually its own repository published with GitHub Pages under `aleph.fbk.eu/<repository>/`; material for a single paper can also be a page in [`_complementary`](./_complementary/).
+
+1. Add a new entry in [`_data/tools.yml`](./_data/tools.yml) (fields are described at the top of the file). The card links to `urlDocumentation` (`unit` for a page of this site, `external` for another site); leave it out for something not online yet, and say so in `nameAddon` (e.g. "Age verification · coming soon"). To use a site's own symbol as its icon, add it as a `<symbol>` to [`assets/svg/resources/icons.svg`](./assets/svg/resources/icons.svg), drawn without colours (the page colours the icons), and set `logo: /assets/svg/resources/icons.svg#<symbol id>`.
+2. For a tool, also create its page in [`_tools`](./_tools/) and add the tool's `id` to any related [`_projects/`](./_projects/).
 
 ### Add a publication
 You can add a publication in the [`_data/publications.yml`](./_data/publications.yml) file using the template you find at the top of the file.
@@ -171,9 +179,13 @@ To display a menu on the right part of the page (e.g., to link other subpages) y
 
 
 ### Topics linked to the graph in the homepage
-The graph of topics in the homepage is created starting from the information in the [**d3Graph JSON file**](./assets/json/d3Graph.json). To create a new topic, subtopic or link between topics, replicate the data structures in the [**d3Graph JSON file**](./assets/json/d3Graph.json). 
+The graph in the homepage is built from the publication tags, so it never needs editing by hand:
 
-The code to render the graph is in the [**d3Graph JavaScript file**](./assets/js/d3Graph.js); please do not modify this file.
+- every tag in the [**tags file**](./_data/tags.yml) that at least one publication uses is a node. Areas are the broad lines of work: where it is applied (`kind: application`, e.g. E-Voting) or the research line it belongs to (`kind: research`, e.g. Access Control); they are the big vermillion and blue nodes. Topics (`kind: technique`) are the specific techniques or methods, the small green nodes (Okabe-Ito colours). Every publication should have at least one area. The `icon` and the optional `page` of a tag set the node's icon and the page it opens; without a `page`, a node opens the Publications page filtered on that tag;
+- two tags are joined by a line when at least one publication carries both (lines between two areas are not drawn);
+- the size of a node and the number on it show how many publications have that tag (ALEPH publications from 2018 on, as listed on the Publications page): the area of the circle is proportional to that number, on the same scale for areas and topics.
+
+To add a topic, add it to the [**tags file**](./_data/tags.yml) (the file explains the fields) and tag the relevant publications in the [**publications file**](./_data/publications.yml). The data is collected by [`assets/json/research-graph.json`](./assets/json/research-graph.json) and drawn by [`assets/js/d3Graph.js`](./assets/js/d3Graph.js).
 
 
 

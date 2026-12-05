@@ -2,6 +2,7 @@
 title: Publications
 layout: page
 permalink: /publications/
+hide_hero: true
 filter_tags: true
 ---
 
@@ -15,7 +16,7 @@ filter_tags: true
             {% for year in publicationsByYear %}
                 {% assign yearn = year.name | plus:0 %}
                 {% if yearn >= 2018 %}
-                    <h1>{{ year.name }} <small>({{ year.items.size }})</small></h1>
+                    <h1 class="year">{{ year.name }} <small>(<span id="number-publications-{{ year.name }}">{{ year.items.size }}</span>)</small></h1>
 
                     {% if year.items.size > 0 %}
                         {% include list-publications.html source=year.items sort_by="id_iris" sort_natural="false" sort_reverse="true" allowFiltering="true" %}

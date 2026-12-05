@@ -1,0 +1,300 @@
+/*
+ * Site-level overrides for the fbk-cs-websites-theme.
+ * The theme links /assets/css/custom.css after its own stylesheets (theme _includes/head.html)
+ * and ships it empty, so this file only adds to or refines the theme.
+ * Colours come from the theme's CSS variables (--color-*), which already switch for dark
+ * mode, so most rules need no dark variant.
+ *
+ * Sections, roughly in the order things appear on a page:
+ *   1. Page header (title band)
+ *   2. Text: reading width, headings, tables
+ *   3. Cards: projects, tools, collaborations, Wiki and Companion Materials
+ *   4. People cards
+ *   5. Topic tags (publication lists and the topic filter)
+ *   6. Publications page: year headings, topic filter box
+ *   7. Homepage research graph
+ *   8. Teaching
+ *   9. Footer
+ */
+
+
+/* ===== 1. Page header (title band) =====
+ * The homepage keeps the large hero with the logos. Every other page gets a compact
+ * title band: page title, optional one-line subtitle. */
+.hero:not(:has(img.logo)) .hero-body {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+.hero:not(:has(img.logo)) .title {
+  font-size: 2.1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hero:not(:has(img.logo)) .title:not(:last-child) { margin-bottom: 0.5rem !important; }
+.hero:not(:has(img.logo)) .subtitle {
+  margin-top: 0 !important;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+@media (max-width: 768px) {
+  .hero:not(:has(img.logo)) .hero-body { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .hero:not(:has(img.logo)) .title { font-size: 1.6rem; }
+  .hero:not(:has(img.logo)) .subtitle { font-size: 1rem; }
+}
+
+
+/* ===== 2. Text: reading width, headings, tables ===== */
+.section .content .column > p,
+.section .content blockquote p {
+  max-width: 78ch;
+  line-height: 1.65;
+}
+/* The homepage (the only page whose hero shows the logos) keeps full-width text */
+body:has(.hero img.logo) .section .content .column > p { max-width: none; }
+.section .content h1:not(.title) {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+}
+.section .content h1:not(.title):first-child { margin-top: 0.5rem; }
+.section .content h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.content table { font-size: 0.93rem; }
+.content table thead th {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary) !important;
+}
+.content table td { vertical-align: top; }
+
+
+/* ===== 3. Cards: projects, tools, collaborations, Wiki and Companion Materials =====
+ * All from the theme's list layouts and includes; the Wiki and Companion Materials pages
+ * use the theme's tool cards (_includes/list-tools.html). */
+.column.project > a,
+.column.tool > a,
+.column.collaboration > a { display: block; height: 100%; }
+.card.project,
+.card.tool,
+.card.enterprise {
+  height: 100%;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+a:hover > .card.project,
+a:hover > .card.tool,
+a:hover > .card.enterprise { transform: translateY(-2px); }
+
+/* Logo area: same height for every card; logos and icons scaled to fit */
+.card.project .card-image,
+.card.tool .card-image,
+.card.enterprise .card-image { height: 150px; }
+.card.project .card-image figure,
+.card.tool .card-image figure,
+.card.enterprise .card-image figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+}
+.card.project .card-image img,
+.card.tool .card-image img,
+.card.enterprise .card-image img {
+  max-height: 110px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.card.project .card-image svg,
+.card.tool .card-image svg,
+.card.enterprise .card-image svg {
+  width: auto;
+  height: 84px;
+  max-width: 100%;
+  fill: var(--color-text-primary);
+}
+/* Drawn icons (SVG sprites) on tool cards (Tools, Wiki, Companion Materials) are in the
+ * site blue; image logos keep their own colours. */
+.card.tool .card-image svg { fill: var(--color-accent); }
+
+/* Text: title, then one or two muted lines; the theme's divider only appears for
+ * cards with a description, which made cards look different from each other. */
+.card.project .card-content hr,
+.card.tool .card-content hr,
+.card.enterprise .card-content hr { display: none; }
+.card.project .card-content .title,
+.card.tool .card-content .title,
+.card.enterprise .card-content .title { margin-bottom: 0.4rem !important; line-height: 1.3; }
+.card.project .card-content .subtitle,
+.card.tool .card-content .subtitle,
+.card.enterprise .card-content .subtitle {
+  margin-top: 0 !important;
+  margin-bottom: 0.3rem !important;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+
+/* ===== 4. People cards ===== */
+/* Five cards per row leave ~200px per name; a slightly smaller name keeps most
+ * "First Last" on one line, and the role/thesis lines get quieter. */
+.card.person .card-content .title {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  margin-bottom: 0.35rem !important;
+  text-wrap: balance;
+}
+.card.person .card-content .subtitle { font-size: 0.88rem; line-height: 1.4; }
+.card.person .card-content .subtitle.thesis,
+.card.person .card-content .subtitle.topic { font-size: 0.82rem; }
+
+
+/* ===== 5. Topic tags =====
+ * Publication lists come from the theme (_includes/list-publications.html). Its tags are
+ * filled with the tag's colour and small dark text, and it fades unselected filter chips
+ * to 30%, which is hard to read with the area and topic colours of _data/tags.yml. Here
+ * a tag is page-coloured with normal text, an outline and a dot in the tag's colour (set
+ * inline by the theme as background-color: the inset shadow covers the inside, so the
+ * colour only shows in the transparent border and, through `inherit`, in the dot).
+ * Selected filter chips are tinted with their colour (the page colour at 75% over it),
+ * so the text stays readable on light and dark colours alike. */
+ul.publications .tag,
+.filters .filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: auto;
+  margin: 0.15rem 0.1rem !important;
+  padding: 0.2rem 0.65rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 100px var(--color-bg-page);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--color-text-primary) !important;
+  text-decoration: none;
+}
+ul.publications .tag::before,
+.filters .filter-tag::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: inherit;
+}
+ul.publications .tag b,
+.filters .filter-tag b { font-weight: 500; }
+
+.filters .filter-tag { cursor: pointer; transition: box-shadow 0.15s, opacity 0.15s; }
+.filters .filter-tag:hover { box-shadow: inset 0 0 0 100px var(--color-bg-surface); }
+.filters .filter-tag.filter-selected,
+.filters .filter-tag.filter-selected:hover {
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--color-bg-page) 75%, transparent);
+}
+.filters .filter-tag.filter-selected b { font-weight: 600; }
+.filters .filter-tag.filter-unselected { opacity: 0.6; }
+.filters .filter-tag.filter-unselected:hover { opacity: 1; }
+
+
+/* ===== 6. Publications page =====
+ * The filter box comes from the theme (filter_tags: true). */
+
+/* Year headings (an h1 directly followed by a publication list) */
+.content h1:has(+ ul.publications) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.content h1:has(+ ul.publications) small {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Topic filter box */
+.filters {
+  border-radius: 8px;
+  padding: 1rem 1.1rem !important;
+}
+.filters h2 {
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.6rem !important;
+}
+
+
+/* ===== 7. Homepage research graph (assets/js/d3Graph.js) ===== */
+#d3jsGraph { margin: 1.5rem 0 0.5rem; }
+#d3jsGraph svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+/* lines between two topics (same publication) are secondary to area-topic lines */
+#d3jsGraph line.is-topics { stroke-dasharray: 3 4; stroke-opacity: 0.35; }
+
+/* labels, with a halo in the page colour where lines pass behind them */
+#d3jsGraph .d3graph-node-label {
+  font-size: 1em;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* paper-count badge */
+#d3jsGraph .d3graph-node-count circle { fill: var(--color-bg-page); stroke-width: 2px; }
+#d3jsGraph .d3graph-node-count text {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+/* hover and keyboard focus */
+#d3jsGraph .d3graph-node.is-link { cursor: pointer; outline: none; }
+#d3jsGraph .d3graph-node circle { transition: stroke-width 0.15s; }
+#d3jsGraph .d3graph-node.is-link:hover circle,
+#d3jsGraph .d3graph-node.is-link:focus-visible circle { filter: drop-shadow(0 0 6px var(--color-accent)); }
+#d3jsGraph .d3graph-node.is-link:hover .d3graph-node-label,
+#d3jsGraph .d3graph-node.is-link:focus-visible .d3graph-node-label { font-weight: 600; }
+
+/* hovering a node fades everything that is not connected to it */
+#d3jsGraph .d3graph-node,
+#d3jsGraph line { transition: opacity 0.15s; }
+#d3jsGraph svg.has-focus .d3graph-node:not(.is-near) { opacity: 0.4; }
+#d3jsGraph svg.has-focus line:not(.is-near) { opacity: 0.35; }
+#d3jsGraph svg.has-focus line.is-near { stroke: var(--color-text-primary); stroke-opacity: 0.9; }
+
+
+/* ===== 8. Teaching =====
+ * The layout prints an h1 "Courses" right under the "Teaching" title band; the level
+ * sections (Bachelor's and Master's, PhD, Other) already say it. */
+.column:has(> section[class*="-courses"]) > h1:first-child { display: none; }
+section[class*="-courses"] { margin-top: 0 !important; margin-bottom: 2.5rem !important; }
+
+
+/* ===== 9. Footer =====
+ * Same content, less height: smaller logos, tighter blocks, quieter fine print. */
+.footer { padding: 2.5rem 1.5rem 2rem; }
+.footer img.logo { max-height: 64px; width: auto; }
+.footer .column.is-hidden-mobile { display: flex; align-items: flex-start; justify-content: center; }
+.footer .content.is-small { margin-bottom: 0.9rem !important; }
+.footer .company-data,
+.footer .content-manager { line-height: 1.5; }
+.footer .disclaimer p {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+.footer .buttons.is-centered { margin-top: 0.5rem !important; margin-bottom: 1rem !important; }
+.footer .buttons .button.is-medium { font-size: 1rem; }
