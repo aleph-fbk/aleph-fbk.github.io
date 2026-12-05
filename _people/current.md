@@ -2,6 +2,7 @@
 title: People
 layout: page
 permalink: /people/
+hide_hero: true
 ---
 
 <h1>Heads</h1>
