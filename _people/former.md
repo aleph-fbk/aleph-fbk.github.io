@@ -2,6 +2,7 @@
 title: Former People
 layout: page
 permalink: /people/former
+hide_hero: true
 ---
 
 {% include toc.md %}
